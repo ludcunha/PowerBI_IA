@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Projeto_Golden Labs"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ff04305f-4c09-4e8a-9200-5a456aef82bd"
+  }
+}

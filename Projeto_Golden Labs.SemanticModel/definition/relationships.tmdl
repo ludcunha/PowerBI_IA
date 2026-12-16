@@ -1,0 +1,79 @@
+relationship ea895bf1-87d5-4a57-b885-5d1ecd062d18
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_convenio.'Início do Contrato'
+	toColumn: LocalDateTable_cfaca032-324a-46c4-ac38-46a763cd6ef3.Date
+
+relationship 9b6f2ad4-4bd8-4d99-a1c8-7b7be13b5413
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_convenio.'Fim do Contrato'
+	toColumn: LocalDateTable_571ae8ff-ad06-4992-ad54-80f5b0177270.Date
+
+relationship fa0e726f-bd3f-4b0e-9129-7eae2b2b1e6c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_paciente.'Data de Nascimento'
+	toColumn: LocalDateTable_4317af73-8de2-4903-a20c-761b17d980e6.Date
+
+relationship 646e5db9-ddbe-4a07-865a-4a9b842ca306
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_recepcionista.'Data de Admissão'
+	toColumn: LocalDateTable_1ff8a851-fc5c-431d-aad4-70121dfc1798.Date
+
+relationship bb30a40d-f101-47dc-86e5-5767270e410c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_recepcionista.'Data de Desligamento'
+	toColumn: LocalDateTable_beb4b1ef-735a-452f-afe2-3d91abe11146.Date
+
+relationship a2e9fab0-9695-4195-bfb5-c09064b2eaf4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_unidade.'Data de Inauguração'
+	toColumn: LocalDateTable_77c02b92-a06c-41a4-ba3f-85abc434ed2d.Date
+
+relationship AutoDetected_2ae223d0-c386-43f3-993c-3d696164b5a7
+	fromColumn: d_recepcionista.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship 2ca6b297-12b2-4d5c-9341-0af11e5839b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_atendimento.'Data/Hora Atendimento'
+	toColumn: LocalDateTable_c6227cc3-666f-4746-9c1d-c0d8e67f1f6f.Date
+
+relationship 20862428-c7dc-4f0e-bea0-ff0c4f2da4ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_atendimento.'Data/Hora Liberação'
+	toColumn: LocalDateTable_7d507eda-8737-4645-b14a-e97c3f5f2331.Date
+
+relationship AutoDetected_7ece46e4-6fc4-4b6c-9f0e-9dc9e9c98ebc
+	fromColumn: f_atendimento.'ID Convênio'
+	toColumn: d_convenio.'ID Convênio'
+
+relationship AutoDetected_4295f211-2a47-47ca-8d0b-40796e346404
+	fromColumn: f_atendimento.'ID Paciente'
+	toColumn: d_paciente.'ID Paciente'
+
+relationship AutoDetected_e1933d13-ac9d-45bd-af03-a4b3fd3cbe2d
+	fromColumn: f_atendimento.'ID Procedimento'
+	toColumn: d_procedimento.'ID Procedimento'
+
+relationship AutoDetected_90f69e66-fcdb-4e09-8203-41a5cb10497f
+	fromColumn: f_atendimento.'ID Recepcionista'
+	toColumn: d_recepcionista.'ID Recepcionista'
+
+relationship AutoDetected_9be44a91-9300-476b-9d39-a691ad0be4be
+	isActive: false
+	fromColumn: f_atendimento.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship 6ddc7eb6-ee0d-4c95-8cad-da12343ad1af
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_meta.Mês
+	toColumn: LocalDateTable_f9b7c539-758b-4dec-bb09-4b4fc2b40101.Date
+
+relationship AutoDetected_d0fcc4e6-9c4c-4d75-8610-8b8eb6ea2a74
+	fromColumn: f_meta.'ID Unidade'
+	toColumn: d_unidade.'ID Unidade'
+
+relationship f466d27d-ef90-4aa1-93cd-66f78e125667
+	joinOnDateBehavior: datePartOnly
+	fromColumn: feriados_rj.Data
+	toColumn: LocalDateTable_50949b4f-b720-44d7-98b2-180a7bf28948.Date
+
