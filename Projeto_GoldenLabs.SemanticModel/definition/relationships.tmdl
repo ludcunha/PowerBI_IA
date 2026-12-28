@@ -18,6 +18,19 @@ relationship f_atendimento_d_procedimento
 	fromColumn: f_atendimento.'ID Procedimento'
 	toColumn: d_procedimento.'ID Procedimento'
 
+relationship f_atendimento_Calendario_Atendimento
+	fromColumn: f_atendimento.'Data Atendimento'
+	toColumn: Calendário.Data
+
+relationship f_atendimento_Calendario_Liberacao
+	isActive: false
+	fromColumn: f_atendimento.'Data Liberação'
+	toColumn: Calendário.Data
+
+relationship f_meta_Calendario
+	fromColumn: f_meta.Mês
+	toColumn: Calendário.Data
+
 relationship f_meta_d_unidade
 	fromColumn: f_meta.'ID Unidade'
 	toColumn: d_unidade.'ID Unidade'

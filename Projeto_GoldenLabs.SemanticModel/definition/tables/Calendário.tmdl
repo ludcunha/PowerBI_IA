@@ -1,0 +1,85 @@
+/// Calendário diário compartilhado entre os fatos de atendimento e de metas.
+table Calendário
+	lineageTag: eb363742-a217-4111-838a-4a2a228cf385
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 892eb970-9385-4db3-a014-d9abaeca7a14
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: c294ee5a-1db4-4f30-8870-7ae048eeae36
+		summarizeBy: none
+		sourceColumn: Ano
+
+	column Mês
+		dataType: string
+		lineageTag: 2d801fce-f208-471f-a005-1c2fa5b8512f
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Número do Mês'
+
+	column 'Número do Mês'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8272c132-549e-4fa8-838d-c74fc057d5d6
+		summarizeBy: none
+		sourceColumn: Número do Mês
+
+	column Ano-Mês
+		dataType: string
+		lineageTag: 80f76709-3e99-4875-968d-1fef73c1d828
+		summarizeBy: none
+		sourceColumn: Ano-Mês
+		sortByColumn: 'AnoMês Ordem'
+
+	column 'AnoMês Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d79e7469-6f1c-43cb-94d9-6470451b2baf
+		summarizeBy: none
+		sourceColumn: AnoMês Ordem
+
+	hierarchy 'Hierarquia Calendário'
+		lineageTag: 2ed41a91-c652-49e0-9e34-12e3a64ee5f6
+
+		level Ano
+			lineageTag: 3d1c1556-a8a4-48c6-bec9-e994d1763821
+			column: Ano
+
+		level Mês
+			lineageTag: 1609f548-3859-405e-87f2-06cef1464fd5
+			column: Mês
+
+		level Data
+			lineageTag: 49db4c0f-b86a-4a51-92bb-110fb5826b6a
+			column: Data
+
+	partition Calendário = m
+		mode: import
+		source =
+				let
+				    Inicio = #date(2025, 1, 1),
+				    Fim = #date(2026, 12, 31),
+				    Datas = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    TabelaDatas = Table.FromList(Datas, Splitter.SplitByNothing(), {"Data"}),
+				    TipoData = Table.TransformColumnTypes(TabelaDatas, {{"Data", type date}}),
+				    Ano = Table.AddColumn(TipoData, "Ano", each Date.Year([Data]), Int64.Type),
+				    NumeroMes = Table.AddColumn(Ano, "Número do Mês", each Date.Month([Data]), Int64.Type),
+				    Mes = Table.AddColumn(NumeroMes, "Mês", each Date.ToText([Data], [Format = "MMMM", Culture = "pt-BR"]), type text),
+				    AnoMesOrdem = Table.AddColumn(Mes, "AnoMês Ordem", each Date.Year([Data]) * 100 + Date.Month([Data]), Int64.Type),
+				    AnoMes = Table.AddColumn(AnoMesOrdem, "Ano-Mês", each Date.ToText([Data], [Format = "MMM/yyyy", Culture = "pt-BR"]), type text)
+				in
+				    AnoMes
+
+	annotation PBI_ResultType = Table

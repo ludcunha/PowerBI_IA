@@ -1,0 +1,45 @@
+table feriados_rj
+	lineageTag: 926dcae5-3568-44e6-9d2f-01c2438d7868
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8a4fc3cd-8029-4103-a202-8204a6f55ada
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Feriado
+		dataType: string
+		lineageTag: 016717f1-c0c2-4bf9-a8f2-1c4b409f28ba
+		summarizeBy: none
+		sourceColumn: Feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abrangência
+		dataType: string
+		lineageTag: 3d84662f-b895-4b63-8a5d-f43c6d41b50f
+		summarizeBy: none
+		sourceColumn: Abrangência
+
+		annotation SummarizationSetBy = Automatic
+
+	partition feriados_rj = m
+		mode: import
+		queryGroup: 'Arquivos Principais'
+		source =
+				let
+				    Fonte = #"00_Fonte_Arquivos",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "feriados_rj.csv")),
+				    Dados = #"Linhas Filtradas"{0}[Dados],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados,{{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

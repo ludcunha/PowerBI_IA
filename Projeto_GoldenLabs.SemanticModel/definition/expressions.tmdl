@@ -1,0 +1,45 @@
+expression 00_Fonte_Arquivos =
+		let
+		    Fonte = Folder.Files("E:\workspace\Projeto_PowerBI_IA\02.Dataset"),
+
+		    ArquivosCSV = Table.SelectRows(
+		        Fonte,
+		        each Text.Lower([Extension]) = ".csv"
+		    ),
+
+		    LerArquivos = Table.AddColumn(
+		        ArquivosCSV,
+		        "Dados",
+		        each Table.PromoteHeaders(
+		            Csv.Document(
+		                [Content],
+		                [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
+		            ),
+		            [PromoteAllScalars=true]
+		        )
+		    ),
+
+		    Resultado = Table.SelectColumns(
+		        LerArquivos,
+		        {"Name", "Dados"}
+		    )
+		in
+		    Resultado
+	lineageTag: 5e2d6a7b-2475-4cfa-8f35-eb7070a8b8e6
+	queryGroup: 'Exportar pasta'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+
+expression 00_Fonte =
+		let
+		    Fonte = Folder.Files("E:\workspace\Projeto_PowerBI_IA\02.Dataset")
+		in
+		    Fonte
+	lineageTag: 8993be88-1edc-4d09-a73d-eb3f802edec7
+	queryGroup: 'Exportar pasta'
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
