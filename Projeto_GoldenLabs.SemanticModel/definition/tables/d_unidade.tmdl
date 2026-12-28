@@ -1,18 +1,18 @@
 table d_unidade
-	lineageTag: 89b63899-4a64-4b1e-b783-acbf743d2c93
+	lineageTag: 8a7dfdac-7b54-472b-a3ac-b8a691698055
 
 	column 'ID Unidade'
 		dataType: int64
 		formatString: 0
-		lineageTag: ae486cad-b090-4558-a54c-68b9bea159b7
-		summarizeBy: sum
+		lineageTag: 1b90984a-087b-4900-b5f9-f0ae54eb26a0
+		summarizeBy: none
 		sourceColumn: ID Unidade
 
 		annotation SummarizationSetBy = Automatic
 
 	column Unidade
 		dataType: string
-		lineageTag: f300978d-ea14-4acd-813b-534046ccabba
+		lineageTag: 07e0c442-79be-4118-b000-98500b17ebcc
 		summarizeBy: none
 		sourceColumn: Unidade
 
@@ -20,7 +20,7 @@ table d_unidade
 
 	column Tipo
 		dataType: string
-		lineageTag: 1fe8c1b1-eaf7-4996-b2b5-7501112332e1
+		lineageTag: 780b986e-4f83-4778-95c2-dc16423f1118
 		summarizeBy: none
 		sourceColumn: Tipo
 
@@ -28,7 +28,7 @@ table d_unidade
 
 	column Bairro
 		dataType: string
-		lineageTag: ac4a7bfa-2e32-4b3f-9710-e7f800edf102
+		lineageTag: b625f20f-2d0e-47ef-80a4-c14301739ece
 		summarizeBy: none
 		sourceColumn: Bairro
 
@@ -36,7 +36,7 @@ table d_unidade
 
 	column Cidade
 		dataType: string
-		lineageTag: 493965bc-74c9-48b5-8ea5-e51a4a5fa229
+		lineageTag: 79c95629-9355-401a-a23f-53a290f0a829
 		summarizeBy: none
 		sourceColumn: Cidade
 
@@ -44,7 +44,7 @@ table d_unidade
 
 	column Zona
 		dataType: string
-		lineageTag: 55534a26-1ff7-449f-b4a6-967b4590d530
+		lineageTag: f725a126-068c-4344-83a9-34936859163c
 		summarizeBy: none
 		sourceColumn: Zona
 
@@ -53,7 +53,7 @@ table d_unidade
 	column 'Data de Inauguração'
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 7fefcdab-64b5-4a62-a73d-81adb00338a0
+		lineageTag: f6300364-dd90-4da9-97de-f2e83d61d19c
 		summarizeBy: none
 		sourceColumn: Data de Inauguração
 
@@ -63,7 +63,7 @@ table d_unidade
 
 	column Status
 		dataType: string
-		lineageTag: 620792aa-39a5-4d45-a1af-704ed71b5868
+		lineageTag: a8250b0d-2d2b-4933-9837-ba3e65f95be5
 		summarizeBy: none
 		sourceColumn: Status
 
@@ -71,13 +71,17 @@ table d_unidade
 
 	partition d_unidade = m
 		mode: import
+		queryGroup: 'Arquivos Principais'
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_unidade.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
+				    Fonte = #"00_Fonte_Arquivos",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_unidade.csv")),
+				    Dados = #"Linhas Filtradas"{0}[Dados],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados,{{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
 				in
-				    #"Changed Type"
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
 
 	annotation PBI_ResultType = Table
 

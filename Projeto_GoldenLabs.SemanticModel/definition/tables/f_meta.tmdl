@@ -1,0 +1,57 @@
+table f_meta
+	lineageTag: 5dd16213-7ae6-46cc-9575-7bd36bd47108
+
+	column Mês
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02ff7747-710e-4677-a6c6-ada998247aa2
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ae0846ad-80e7-46dc-8273-e09bfa0a4be1
+		summarizeBy: sum
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: d993055c-42cf-47db-90c8-b7bfaac32357
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5008bf3-3986-4672-9e32-270478116b8b
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		queryGroup: 'Arquivos Principais'
+		source =
+				let
+				    Fonte = #"00_Fonte_Arquivos",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "f_meta.csv")),
+				    Dados = #"Linhas Filtradas"{0}[Dados],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados,{{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table

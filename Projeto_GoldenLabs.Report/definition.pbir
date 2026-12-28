@@ -3,7 +3,7 @@
   "version": "4.0",
   "datasetReference": {
     "byPath": {
-      "path": "../Golden_labs_workshop.SemanticModel"
+      "path": "../Projeto_GoldenLabs.SemanticModel"
     }
   }
 }

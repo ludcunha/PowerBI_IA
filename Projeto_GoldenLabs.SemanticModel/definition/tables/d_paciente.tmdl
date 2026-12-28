@@ -1,9 +1,9 @@
 table d_paciente
-	lineageTag: 5002e0bc-09f1-4c6f-802d-0e8b104ba8ff
+	lineageTag: 5db62f0d-560e-4481-a174-b29d024b3a09
 
 	column 'ID Paciente'
 		dataType: string
-		lineageTag: af3acb21-9144-4174-a19d-cf4e137183d6
+		lineageTag: 8e52ae14-fe4b-407f-a551-e0b25df81b1f
 		summarizeBy: none
 		sourceColumn: ID Paciente
 
@@ -12,7 +12,7 @@ table d_paciente
 	column 'Data de Nascimento'
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: 9f176e95-60ea-40ee-a6a6-6399ef907785
+		lineageTag: 16c58881-fa47-4f09-a18a-6367b22a3f50
 		summarizeBy: none
 		sourceColumn: Data de Nascimento
 
@@ -22,7 +22,7 @@ table d_paciente
 
 	column Sexo
 		dataType: string
-		lineageTag: 7e500e98-383a-4250-9865-3b8e6a51777d
+		lineageTag: 561c5ef6-cccf-4320-a21b-c38be699654e
 		summarizeBy: none
 		sourceColumn: Sexo
 
@@ -30,7 +30,7 @@ table d_paciente
 
 	column Bairro
 		dataType: string
-		lineageTag: f7a2711d-e18e-4f95-9e83-42c9bea8c9f1
+		lineageTag: 762de3de-15e1-4a27-acc2-297c52da854f
 		summarizeBy: none
 		sourceColumn: Bairro
 
@@ -38,7 +38,7 @@ table d_paciente
 
 	column Cidade
 		dataType: string
-		lineageTag: aee04c8c-e900-45c8-9da9-e14439ea8fd0
+		lineageTag: 073b53d2-cc79-4b89-a5b8-d9b623d2f9de
 		summarizeBy: none
 		sourceColumn: Cidade
 
@@ -46,7 +46,7 @@ table d_paciente
 
 	column UF
 		dataType: string
-		lineageTag: 4fc38dd6-61e0-41e9-a2be-e00862a7ae72
+		lineageTag: 2f222962-9fee-40f2-8834-c8ce8c4effec
 		summarizeBy: none
 		sourceColumn: UF
 
@@ -55,7 +55,7 @@ table d_paciente
 	column 'Data de Cadastro'
 		dataType: int64
 		formatString: 0
-		lineageTag: 219c2901-dedb-4726-a724-2ab53cc857fd
+		lineageTag: 79e1500e-911f-465c-b060-b288b421065b
 		summarizeBy: sum
 		sourceColumn: Data de Cadastro
 
@@ -63,13 +63,17 @@ table d_paciente
 
 	partition d_paciente = m
 		mode: import
+		queryGroup: 'Arquivos Principais'
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\Utilizador\Documents\Obsidian\Second Brain\01 Projects\Conferences\Jornada de Dados\Golden Labs - Dataset\d_paciente.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}})
+				    Fonte = #"00_Fonte_Arquivos",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_paciente.csv")),
+				    Dados = #"Linhas Filtradas"{0}[Dados],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados,{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}})
 				in
-				    #"Changed Type"
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
 
 	annotation PBI_ResultType = Table
 

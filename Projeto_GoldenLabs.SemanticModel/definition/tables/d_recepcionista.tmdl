@@ -1,0 +1,80 @@
+table d_recepcionista
+	lineageTag: 6a5a06da-c609-435a-a963-e21aad65d034
+
+	column 'ID Recepcionista'
+		dataType: int64
+		formatString: 0
+		lineageTag: 686ca7ba-441c-47fa-b9f5-7d748ac10325
+		summarizeBy: none
+		sourceColumn: ID Recepcionista
+
+	column Recepcionista
+		dataType: string
+		lineageTag: 491b4dc2-552f-48e5-82e5-a536b77e5820
+		summarizeBy: none
+		sourceColumn: Recepcionista
+
+	column Sexo
+		dataType: string
+		lineageTag: 5a3aac6d-4ee1-498e-a42b-27f2c57ba33b
+		summarizeBy: none
+		sourceColumn: Sexo
+
+	column Cargo
+		dataType: string
+		lineageTag: 67e7fc91-4edb-4a9e-abfa-c3f182b786e2
+		summarizeBy: none
+		sourceColumn: Cargo
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f772860-1cea-477a-abff-6168c04b67eb
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+	column Turno
+		dataType: string
+		lineageTag: ddf570a8-3b7e-4bf0-b6a4-e50663150837
+		summarizeBy: none
+		sourceColumn: Turno
+
+	column 'Data de Admissão'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: db3096d3-32b4-4d40-a6e9-eae64f0aaa3c
+		summarizeBy: none
+		sourceColumn: Data de Admissão
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Data de Desligamento'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 31338da3-6daf-478e-b1c5-d74aa1d87b3f
+		summarizeBy: none
+		sourceColumn: Data de Desligamento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 5ee20e9a-f9bc-4fba-946d-0d53de0e9476
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition d_recepcionista = m
+		mode: import
+		queryGroup: 'Arquivos Principais'
+		source =
+				let
+				    Fonte = #"00_Fonte_Arquivos",
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "d_recepcionista.csv")),
+				    Dados = #"Linhas Filtradas"{0}[Dados],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Dados,{{"ID Recepcionista", Int64.Type}, {"Recepcionista", type text}, {"Sexo", type text}, {"Cargo", type text}, {"ID Unidade", Int64.Type}, {"Turno", type text}, {"Data de Admissão", type date}, {"Data de Desligamento", type date}, {"Status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
