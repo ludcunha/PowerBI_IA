@@ -19,7 +19,7 @@ queryGroup 'Arquivos Principais'
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["00_Fonte_Arquivos","00_Fonte","d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","feriados_rj","Calendário","f_atendimento","f_meta"]
+annotation PBI_QueryOrder = ["00_Fonte_Arquivos","00_Fonte","d_convenio","d_paciente","d_procedimento","d_recepcionista","d_unidade","Calendário","f_atendimento","f_meta"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -28,7 +28,6 @@ ref table d_paciente
 ref table d_procedimento
 ref table d_recepcionista
 ref table d_unidade
-ref table feriados_rj
 ref table f_atendimento
 ref table f_meta
 ref table Calendário
