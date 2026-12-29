@@ -43,3 +43,14 @@ expression 00_Fonte =
 	annotation PBI_NavigationStepName = Navegação
 
 	annotation PBI_ResultType = Table
+
+expression feriados_rj =
+		let
+		    Fonte = #"00_Fonte_Arquivos",
+		    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "feriados_rj.csv")),
+		    Dados = #"Linhas Filtradas"{0}[Dados],
+		    Tipos = Table.TransformColumnTypes(Dados, {{"Data", type date}, {"Feriado", type text}, {"Abrangência", type text}})
+		in
+		    Tipos
+
+	annotation PBI_ResultType = Table
